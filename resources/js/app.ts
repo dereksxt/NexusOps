@@ -6,10 +6,8 @@ import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeFlashToast } from '@/lib/flashToast';
 import '../css/nexusops.css';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
-
 void createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: () => 'NexusOps',
     layout: (name) => {
         switch (true) {
             case name === 'Welcome' || name === 'Dashboard':
