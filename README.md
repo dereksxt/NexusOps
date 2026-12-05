@@ -73,56 +73,65 @@ The repository ships with demo users and seed data, so every module can be explo
 
 ## 🌟 Highlights
 
-| | |
-|---|---|
-| 🏢 **Multi-organization** | Separate workspaces, quick switching, email invitations and role assignment. |
-| 🔑 **Granular permissions** | Predefined roles plus custom roles with permissions per operation. |
+|                                      |                                                                                   |
+| ------------------------------------ | --------------------------------------------------------------------------------- |
+| 🏢 **Multi-organization**            | Separate workspaces, quick switching, email invitations and role assignment.      |
+| 🔑 **Granular permissions**          | Predefined roles plus custom roles with permissions per operation.                |
 | 📋 **Complete work order lifecycle** | Priorities, statuses, SLA, costs, comments, attachments, history and Kanban view. |
-| 🔁 **Automated maintenance** | Recurring plans generate work orders automatically via the Scheduler. |
-| ⚡ **Real-time updates** | Private order events through Laravel Reverb and Echo. |
-| 🔐 **Modern security** | Email verification, two-factor authentication and passkeys. |
-| 📊 **Reporting** | Dashboard metrics, CSV export and PDF reports. |
-| 🐳 **One-stack Docker setup** | App, PostgreSQL, Redis, Mailpit, Horizon, Reverb and Scheduler with Laravel Sail. |
+| 🔁 **Automated maintenance**         | Recurring plans generate work orders automatically via the Scheduler.             |
+| ⚡ **Real-time updates**             | Private order events through Laravel Reverb and Echo.                             |
+| 🔐 **Modern security**               | Email verification, two-factor authentication and passkeys.                       |
+| 📊 **Reporting**                     | Dashboard metrics, CSV export and PDF reports.                                    |
+| 🐳 **One-stack Docker setup**        | App, PostgreSQL, Redis, Mailpit, Horizon, Reverb and Scheduler with Laravel Sail. |
 
 ---
 
 ## ✨ Features
 
 ### 🏢 Organizations & Teams
+
 - Create workspaces and switch between them.
 - Invite employees by email and assign roles.
 - Predefined roles and **custom roles** with permissions for each operation.
 
 ### 🏗 Facilities
+
 - Organize **buildings, floors and rooms** in a hierarchical structure.
 
 ### 🧰 Assets
+
 - Register equipment with location, category, manufacturer, model, status, criticality, cost and maintenance dates.
 - Every asset can have a **QR code** (SVG), attached files and related work orders.
 
 ### 📋 Work Orders & Incidents
+
 - Create, assign, prioritize and track by status.
 - Due dates, **SLA**, costs, comments, attachments and complete history.
 - **Kanban board** view.
 
 ### 🔁 Preventive Maintenance
+
 - Schedule recurring plans that automatically generate work orders.
 - The system checks due dates and SLAs through the Laravel Scheduler.
 
 ### 📦 Inventory & Suppliers
+
 - Track materials, quantities, locations and costs.
 - Record stock entries and exits, link them to work orders and receive **low-stock alerts**.
 
 ### 📊 Dashboard & Reports
+
 - Open and overdue orders, SLA, resolution times, costs, assets and pending maintenance.
 - Export data to **CSV** and generate a **PDF** report.
 
 ### 🔔 Notifications & Activity
+
 - In-app notifications.
 - Emails for invitations, assignments and reminders.
 - Real-time private events for work orders.
 
 ### 🔐 Account & Security
+
 - Registration, login, email verification and password recovery.
 - **Two-factor authentication** and **passkeys**.
 - User profile and appearance settings.
@@ -131,17 +140,17 @@ The repository ships with demo users and seed data, so every module can be explo
 
 ## 💻 Tech Stack
 
-| Layer | Technology |
-|---|---|
-| **Backend** | [PHP 8.3+](https://www.php.net/) and [Laravel 13](https://laravel.com/): business rules, validation, permissions, notifications and exports |
-| **Frontend** | [Vue 3](https://vuejs.org/) + [TypeScript](https://www.typescriptlang.org/), connected to Laravel through [Inertia.js](https://inertiajs.com/) |
-| **Database** | [PostgreSQL 18](https://www.postgresql.org/) |
-| **Queues & Cache** | [Redis](https://redis.io/) and [Laravel Horizon](https://laravel.com/docs/horizon) for processing and monitoring background jobs |
-| **Scheduled tasks** | [Laravel Scheduler](https://laravel.com/docs/scheduling): preventive maintenance, reminders and SLA checks |
-| **Real time** | [Laravel Reverb](https://laravel.com/docs/reverb) + Laravel Echo |
-| **Files & documents** | Local storage in development, QR codes as SVG, PDF generation with [DomPDF](https://github.com/barryvdh/laravel-dompdf) |
-| **Testing & quality** | [Pest](https://pestphp.com/), Vue TypeScript check, lint/format and [PHPStan](https://phpstan.org/) |
-| **Environment** | Docker Compose with [Laravel Sail](https://laravel.com/docs/sail) |
+| Layer                 | Technology                                                                                                                                     |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Backend**           | [PHP 8.3+](https://www.php.net/) and [Laravel 13](https://laravel.com/): business rules, validation, permissions, notifications and exports    |
+| **Frontend**          | [Vue 3](https://vuejs.org/) + [TypeScript](https://www.typescriptlang.org/), connected to Laravel through [Inertia.js](https://inertiajs.com/) |
+| **Database**          | [PostgreSQL 18](https://www.postgresql.org/)                                                                                                   |
+| **Queues & Cache**    | [Redis](https://redis.io/) and [Laravel Horizon](https://laravel.com/docs/horizon) for processing and monitoring background jobs               |
+| **Scheduled tasks**   | [Laravel Scheduler](https://laravel.com/docs/scheduling): preventive maintenance, reminders and SLA checks                                     |
+| **Real time**         | [Laravel Reverb](https://laravel.com/docs/reverb) + Laravel Echo                                                                               |
+| **Files & documents** | Local storage in development, QR codes as SVG, PDF generation with [DomPDF](https://github.com/barryvdh/laravel-dompdf)                        |
+| **Testing & quality** | [Pest](https://pestphp.com/), Vue TypeScript check, lint/format and [PHPStan](https://phpstan.org/)                                            |
+| **Environment**       | Docker Compose with [Laravel Sail](https://laravel.com/docs/sail)                                                                              |
 
 ---
 
@@ -305,11 +314,11 @@ Visit **http://localhost:8000**.
 
 After running the seeder:
 
-| Field | Value |
-|---|---|
-| Email | `demo@nexusops.app` |
-| Password | `NexusOps2026!` |
-| Organization | Nova Center |
+| Field        | Value               |
+| ------------ | ------------------- |
+| Email        | `demo@nexusops.app` |
+| Password     | `NexusOps2026!`     |
+| Organization | Nova Center         |
 
 > ⚠️ This is a local demo account. Change the password if you use this data in a shared environment.
 
@@ -317,10 +326,10 @@ After running the seeder:
 
 ## 🌐 Services & Ports
 
-| Service | URL | Description |
-|---|---|---|
-| Application | http://localhost:8000 | Main web app |
-| Mailpit | http://localhost:8025 | Captures local emails (invitations, email verification, reminders) |
+| Service     | URL                   | Description                                                        |
+| ----------- | --------------------- | ------------------------------------------------------------------ |
+| Application | http://localhost:8000 | Main web app                                                       |
+| Mailpit     | http://localhost:8025 | Captures local emails (invitations, email verification, reminders) |
 
 To send emails to real addresses, configure an SMTP provider.
 
@@ -354,12 +363,12 @@ To send emails to real addresses, configure an SMTP provider.
 
 ## ✅ Testing & Code Quality
 
-| Check | Status |
-|---|---|
-| Pest test suite | **101 tests, 382 assertions** passing in local CI |
-| PHPStan | Maintains a baseline of pre-existing findings and still detects new problems outside it |
-| Vue TypeScript check | Included |
-| Lint / format | Included |
+| Check                | Status                                                                                  |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| Pest test suite      | **101 tests, 382 assertions** passing in local CI                                       |
+| PHPStan              | Maintains a baseline of pre-existing findings and still detects new problems outside it |
+| Vue TypeScript check | Included                                                                                |
+| Lint / format        | Included                                                                                |
 
 ```bash
 ./vendor/bin/sail artisan test
@@ -384,13 +393,13 @@ To send emails to real addresses, configure an SMTP provider.
 
 ## 🩺 Troubleshooting
 
-| Problem | Solution |
-|---|---|
-| Port `8000` or `8025` already in use | Stop the process using it, or change the port mapping in the Compose configuration. |
-| App not responding after `up` | Check container status with `./vendor/bin/sail ps` and logs with `./vendor/bin/sail logs -f`. |
-| Missing styles or JS | Run `./vendor/bin/sail npm install` and `./vendor/bin/sail npm run build`. |
-| Emails not arriving | Local emails are captured by Mailpit at http://localhost:8025, not delivered to real inboxes. |
-| Need a clean database | Run `./vendor/bin/sail artisan migrate:fresh --seed` (**deletes all data**). |
+| Problem                              | Solution                                                                                      |
+| ------------------------------------ | --------------------------------------------------------------------------------------------- |
+| Port `8000` or `8025` already in use | Stop the process using it, or change the port mapping in the Compose configuration.           |
+| App not responding after `up`        | Check container status with `./vendor/bin/sail ps` and logs with `./vendor/bin/sail logs -f`. |
+| Missing styles or JS                 | Run `./vendor/bin/sail npm install` and `./vendor/bin/sail npm run build`.                    |
+| Emails not arriving                  | Local emails are captured by Mailpit at http://localhost:8025, not delivered to real inboxes. |
+| Need a clean database                | Run `./vendor/bin/sail artisan migrate:fresh --seed` (**deletes all data**).                  |
 
 ---
 
