@@ -54,6 +54,7 @@ RUN composer dump-autoload --no-dev --optimize --no-interaction \
 
 # Configure Apache
 COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
+RUN sed -i 's/^Listen 80$/Listen 10000/' /etc/apache2/ports.conf
 
 # Configure startup
 COPY docker/entrypoint.sh /usr/local/bin/nexusops-entrypoint
@@ -68,7 +69,7 @@ RUN chmod +x /usr/local/bin/nexusops-entrypoint \
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
-EXPOSE 80
+EXPOSE 10000
 
 ENTRYPOINT ["/usr/local/bin/nexusops-entrypoint"]
 
