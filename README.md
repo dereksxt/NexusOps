@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛠️ NexusOps
+#  NexusOps
 
 ### Facility & Maintenance Management Platform
 
