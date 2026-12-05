@@ -11,8 +11,9 @@ use App\Models\Team;
 use App\Models\User;
 use App\Models\WorkOrder;
 use App\Notifications\MaintenanceDueNotification;
-use Inertia\Testing\AssertableInertia as Assert;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Str;
+use Inertia\Testing\AssertableInertia as Assert;
 
 function nexusOpsWorkspace(string $name = 'Operaciones'): array
 {
@@ -59,7 +60,7 @@ it('shows only notifications for the current organization', function () {
 
     foreach ([$workspace['team']->id, $foreignWorkspace->id] as $teamId) {
         $workspace['owner']->notifications()->create([
-            'id' => (string) \Illuminate\Support\Str::uuid(),
+            'id' => (string) Str::uuid(),
             'type' => 'maintenance.reminder',
             'data' => ['team_id' => $teamId, 'title' => 'Mantenimiento próximo', 'body' => 'Intervención', 'url' => '/'],
         ]);

@@ -167,7 +167,9 @@ class DatabaseSeeder extends Seeder
                 'due_at' => $createdAt->copy()->addDays($data['due'])->setTime(17, 0),
                 'started_at' => in_array($data['status'], ['in_progress', 'completed'], true) ? $createdAt->copy()->addMinutes(30) : null,
                 'resolved_at' => $resolvedAt,
-                'sla_minutes' => match ($data['priority']) { 'critical' => 60, 'high' => 240, 'medium' => 1440, default => 4320 },
+                'sla_minutes' => match ($data['priority']) {
+                    'critical' => 60, 'high' => 240, 'medium' => 1440, default => 4320
+                },
                 'estimated_cost' => $data['cost'] ?: 180,
                 'actual_cost' => $data['cost'],
                 'created_at' => $createdAt,

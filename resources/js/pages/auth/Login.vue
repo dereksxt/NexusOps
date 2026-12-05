@@ -42,7 +42,7 @@ defineProps<{
     <TeamInvitationAlert
         v-if="teamInvitation"
         :invitation="teamInvitation"
-        action="Iniciar sesión"
+        action="Inicia sesión"
     />
 
     <PasskeyVerify />

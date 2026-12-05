@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Endroid\QrCode\Builder\Builder;
-use Endroid\QrCode\Writer\SvgWriter;
 use App\Events\WorkOrderCreated;
 use App\Events\WorkOrderStatusChanged;
-use App\Models\Asset;
 use App\Models\ActivityLog;
+use App\Models\Asset;
 use App\Models\Attachment;
 use App\Models\InventoryItem;
 use App\Models\Location;
@@ -15,11 +13,12 @@ use App\Models\MaintenancePlan;
 use App\Models\StockMovement;
 use App\Models\Supplier;
 use App\Models\TeamRolePreset;
-use App\Models\TeamSubscription;
 use App\Models\User;
 use App\Models\WorkOrder;
 use App\Models\WorkOrderStatus;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Endroid\QrCode\Builder\Builder;
+use Endroid\QrCode\Writer\SvgWriter;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -54,7 +53,9 @@ class OperationsController extends Controller
             'reported_by' => $request->user()->id,
             'number' => 'NX-'.now()->format('ymd').'-'.Str::upper(Str::random(4)),
             'status' => 'open',
-            'sla_minutes' => match ($data['priority']) { 'critical' => 60, 'high' => 240, 'medium' => 1440, default => 4320 },
+            'sla_minutes' => match ($data['priority']) {
+                'critical' => 60, 'high' => 240, 'medium' => 1440, default => 4320
+            },
         ]);
 
         WorkOrderCreated::dispatch($order);
@@ -355,12 +356,14 @@ class OperationsController extends Controller
     public function uploadWorkOrderAttachment(Request $request, string $current_team, WorkOrder $workOrder): RedirectResponse
     {
         $this->authorize('update', $workOrder);
+
         return $this->storeAttachment($request, $workOrder);
     }
 
     public function uploadAssetAttachment(Request $request, string $current_team, Asset $asset): RedirectResponse
     {
         $this->authorize('update', $asset);
+
         return $this->storeAttachment($request, $asset);
     }
 
@@ -376,7 +379,7 @@ class OperationsController extends Controller
     {
         abort_unless($request->user()->canOperate($request->user()->currentTeam, 'assets.view'), 403);
         $result = (new Builder(
-            writer: new SvgWriter(),
+            writer: new SvgWriter,
             data: $asset->qr_code ?: route('assets.qr', ['current_team' => $request->user()->currentTeam->slug, 'asset' => $asset->id]),
             size: 280,
             margin: 12,

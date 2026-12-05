@@ -9,10 +9,10 @@ use App\Models\Location;
 use App\Models\MaintenancePlan;
 use App\Models\StockMovement;
 use App\Models\Supplier;
+use App\Models\TeamInvitation;
 use App\Models\TeamRolePreset;
 use App\Models\WorkOrder;
 use App\Models\WorkOrderStatus;
-use App\Models\TeamInvitation;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -89,8 +89,10 @@ class DashboardController extends Controller
                         default => str($log->action)->replace('.', ' ')->headline()->toString(),
                     },
                     'detail' => match ($log->action) {
-                        'work_order.status_changed' => ($statusLabels[$log->properties['from'] ?? ''] ?? ($log->properties['from'] ?? '')) .' → '. ($statusLabels[$log->properties['to'] ?? ''] ?? ($log->properties['to'] ?? '')),
-                        'work_order.updated' => collect(array_keys($log->properties['changes'] ?? []))->map(fn ($key) => match ($key) { 'assigned_to' => 'responsable', 'priority' => 'prioridad', default => $key })->join(', '),
+                        'work_order.status_changed' => ($statusLabels[$log->properties['from'] ?? ''] ?? ($log->properties['from'] ?? '')).' → '.($statusLabels[$log->properties['to'] ?? ''] ?? ($log->properties['to'] ?? '')),
+                        'work_order.updated' => collect(array_keys($log->properties['changes'] ?? []))->map(fn ($key) => match ($key) {
+                            'assigned_to' => 'responsable', 'priority' => 'prioridad', default => $key
+                        })->join(', '),
                         default => $log->properties['title'] ?? null,
                     },
                     'user' => $log->user?->name ?? 'Sistema',
@@ -118,7 +120,9 @@ class DashboardController extends Controller
             'asset' => $plan->asset?->name,
             'assetCode' => $plan->asset?->code,
             'nextDueAt' => $plan->next_due_at->toDateString(),
-            'frequency' => $plan->interval_value.' '.match ($plan->interval_unit) { 'day' => 'día(s)', 'week' => 'semana(s)', 'year' => 'año(s)', default => 'mes(es)' },
+            'frequency' => $plan->interval_value.' '.match ($plan->interval_unit) {
+                'day' => 'día(s)', 'week' => 'semana(s)', 'year' => 'año(s)', default => 'mes(es)'
+            },
             'assignee' => $plan->assignee?->name,
             'isActive' => $plan->is_active,
         ]);

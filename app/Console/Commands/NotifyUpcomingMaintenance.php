@@ -31,8 +31,7 @@ class NotifyUpcomingMaintenance extends Command
                 $alreadySent = $recipient->notifications()
                     ->where('type', MaintenanceDueNotification::class)
                     ->get(['data'])
-                    ->contains(fn (DatabaseNotification $notification): bool =>
-                        (int) ($notification->data['maintenance_plan_id'] ?? 0) === $plan->id
+                    ->contains(fn (DatabaseNotification $notification): bool => (int) ($notification->data['maintenance_plan_id'] ?? 0) === $plan->id
                         && ($notification->data['due_date'] ?? null) === $plan->next_due_at->toDateString()
                     );
 
