@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: nexusops-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    autoDeploy: true
+
+    envVars:
+      - key: APP_NAME
+        value: NexusOps
+
+      - key: APP_ENV
+        value: production
+
+      - key: APP_DEBUG
+        value: "false"
+
+      - key: APP_KEY
+        generateValue: true
+
+      - key: APP_URL
+        sync: false
+
+      - key: LOG_CHANNEL
+        value: stderr
+
+      - key: DB_CONNECTION
+        value: pgsql
+
+      - key: DB_URL
+        sync: false
+
+      - key: SESSION_DRIVER
+        value: cookie
+
+      - key: CACHE_STORE
+        value: database
+
+      - key: QUEUE_CONNECTION
+        value: sync
+
+      - key: BROADCAST_CONNECTION
+        value: "null"
+
+      - key: MAIL_MAILER
+        value: log
+
+      - key: FILESYSTEM_DISK
+        value: local
